@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Portfolio | Project_Underscore</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles/main.css">
+    <style>
+        .properties-header {
+            text-align: center;
+            padding: 120px 24px 80px;
+            background: linear-gradient(135deg, #062B1F 0%, #073226 100%);
+        }
+
+        .properties-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            margin-bottom: 16px;
+            color: #F5F1E6;
+        }
+
+        .properties-header p {
+            font-size: clamp(1.125rem, 2vw, 1.375rem);
+            color: rgba(245, 241, 230, 0.85);
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        .properties-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 24px;
+        }
+
+        .portfolio-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin-bottom: 64px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #C8B37E;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: rgba(245, 241, 230, 0.7);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+            margin-bottom: 48px;
+        }
+
+        .property-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .property-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(200, 179, 126, 0.4);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .property-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(200, 179, 126, 0.2) 0%, rgba(200, 179, 126, 0.1) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .property-details {
+            padding: 32px;
+        }
+
+        .property-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #F5F1E6;
+            margin-bottom: 8px;
+        }
+
+        .property-location {
+            font-size: 0.9375rem;
+            color: rgba(245, 241, 230, 0.7);
+            margin-bottom: 20px;
+        }
+
+        .property-metrics {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .metric {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .metric-label {
+            font-size: 0.75rem;
+            color: rgba(245, 241, 230, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .metric-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #C8B37E;
+        }
+
+        .property-status {
+            display: inline-block;
+            padding: 6px 12px;
+            background: rgba(200, 179, 126, 0.1);
+            border: 1px solid rgba(200, 179, 126, 0.3);
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #C8B37E;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 24px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 24px;
+        }
+
+        .empty-state h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #F5F1E6;
+            margin-bottom: 12px;
+        }
+
+        .empty-state p {
+            color: rgba(245, 241, 230, 0.7);
+            font-size: 1.125rem;
+        }
+
+        .back-link {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .back-link a {
+            color: #C8B37E;
+            text-decoration: none;
+            font-size: 0.9375rem;
+            transition: color 0.3s ease;
+        }
+
+        .back-link a:hover {
+            color: #F5F1E6;
+        }
+
+        @media (max-width: 968px) {
+            .properties-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .properties-container {
+                padding: 64px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="properties-header">
+        <h1>Property Portfolio</h1>
+        <p>Current real estate holdings and investment properties.</p>
+    </div>
+
+    <div class="properties-container">
+        <!-- Portfolio Stats -->
+        <div class="portfolio-stats">
+            <div class="stat-card">
+                <div class="stat-value">0</div>
+                <div class="stat-label">Total Properties</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">$0</div>
+                <div class="stat-label">Portfolio Value</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">0%</div>
+                <div class="stat-label">Occupancy Rate</div>
+            </div>
+        </div>
+
+        <!-- Empty State (will be replaced when properties are added) -->
+        <div class="empty-state">
+            <div class="empty-state-icon">🏢</div>
+            <h2>No Properties Yet</h2>
+            <p>Your property portfolio will appear here once you add your first asset.</p>
+        </div>
+
+        <!-- Properties Grid (hidden for now, will show when properties are added) -->
+        <!-- 
+        <div class="properties-grid">
+            <div class="property-card">
+                <div class="property-image">🏢</div>
+                <div class="property-details">
+                    <h3 class="property-name">Example Property</h3>
+                    <p class="property-location">123 Main Street, City, State</p>
+                    <div class="property-metrics">
+                        <div class="metric">
+                            <div class="metric-label">Purchase Price</div>
+                            <div class="metric-value">$500K</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Current Value</div>
+                            <div class="metric-value">$550K</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Type</div>
+                            <div class="metric-value">Residential</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Year</div>
+                            <div class="metric-value">2023</div>
+                        </div>
+                    </div>
+                    <span class="property-status">Active</span>
+                </div>
+            </div>
+        </div>
+        -->
+
+        <div class="back-link">
+            <a href="../../../index.html">← Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

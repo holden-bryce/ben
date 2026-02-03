@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Egg Valuation System | Ben Amoruso</title>
+    <meta name="description" content="An interactive satire on valuation and negotiation processes.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="game.css">
+</head>
+<body>
+    <div class="container" id="container">
+        <div class="header">
+            <h1>Egg Valuation System</h1>
+            <p class="subtitle">Professional Assessment Protocol</p>
+        </div>
+
+        <span class="egg-emoji">🥚</span>
+
+        <div class="value-display">
+            <div class="value-label">Current Count</div>
+            <div class="value-amount" id="valueAmount">1 <span class="value-suffix">egg</span></div>
+            <div class="stage-indicator" id="stageIndicator">Stage 1: Initial Discussion</div>
+        </div>
+
+        <div class="dialogue-box">
+            <p class="dialogue-text" id="dialogueText">So we're starting with one egg.</p>
+        </div>
+
+        <div class="actions" id="actions"></div>
+
+        <button class="reset-btn" id="resetBtn">Start Over</button>
+
+        <div class="back-link">
+            <a href="../../index.html">← Back to Portfolio</a>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "ben-amoruso-portfolio",
+  "version": "1.0.0",
+  "description": "Portfolio website for Ben Amoruso - University of Michigan Ross School of Business",
+  "scripts": {
+    "dev": "npx serve .",
+    "preview": "npx serve ."
+  },
+  "keywords": [
+    "portfolio",
+    "real-estate",
+    "analytics",
+    "data-driven-investing"
+  ],
+  "author": "Ben Amoruso <benamoruso@umich.edu>",
+  "license": "MIT"
+}

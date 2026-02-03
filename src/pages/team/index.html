@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meet Our Team | Project_Underscore</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles/main.css">
+    <style>
+        .team-header {
+            text-align: center;
+            padding: 120px 24px 80px;
+            background: linear-gradient(135deg, #062B1F 0%, #073226 100%);
+        }
+
+        .team-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            margin-bottom: 16px;
+            color: #F5F1E6;
+        }
+
+        .team-header p {
+            font-size: clamp(1.125rem, 2vw, 1.375rem);
+            color: rgba(245, 241, 230, 0.85);
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        .team-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 24px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin-bottom: 48px;
+        }
+
+        .team-member {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 40px 32px;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .team-member:hover {
+            transform: translateY(-8px);
+            border-color: rgba(200, 179, 126, 0.4);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .member-initials {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 24px;
+            background: rgba(200, 179, 126, 0.15);
+            border: 2px solid rgba(200, 179, 126, 0.4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #C8B37E;
+            letter-spacing: -2px;
+        }
+
+        .member-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #F5F1E6;
+            margin-bottom: 8px;
+        }
+
+        .member-title {
+            font-size: 1rem;
+            color: #C8B37E;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        .member-email {
+            display: inline-block;
+            color: rgba(245, 241, 230, 0.8);
+            text-decoration: none;
+            font-size: 0.9375rem;
+            padding: 8px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .member-email:hover {
+            background: rgba(200, 179, 126, 0.1);
+            border-color: rgba(200, 179, 126, 0.4);
+            color: #C8B37E;
+        }
+
+        .back-link {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .back-link a {
+            color: #C8B37E;
+            text-decoration: none;
+            font-size: 0.9375rem;
+            transition: color 0.3s ease;
+        }
+
+        .back-link a:hover {
+            color: #F5F1E6;
+        }
+
+        @media (max-width: 968px) {
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .team-container {
+                padding: 64px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="team-header">
+        <h1>Meet Our Team</h1>
+        <p>The talented individuals behind Project_Underscore and their contributions to our success.</p>
+    </div>
+
+    <div class="team-container">
+        <div class="team-grid">
+            <!-- Dylan Nash -->
+            <div class="team-member">
+                <div class="member-initials">DN</div>
+                <h2 class="member-name">Dylan Nash</h2>
+                <p class="member-title">Send Coordinator</p>
+                <a href="mailto:shotty123@hotmail.com" class="member-email">shotty123@hotmail.com</a>
+            </div>
+
+            <!-- Brayden Brodsky -->
+            <div class="team-member">
+                <div class="member-initials">BB</div>
+                <h2 class="member-name">Brayden Brodsky</h2>
+                <p class="member-title">Hoes Manager</p>
+                <a href="mailto:gbf17@tildyiswashed.net" class="member-email">gbf17@tildyiswashed.net</a>
+            </div>
+
+            <!-- Andres Pulles -->
+            <div class="team-member">
+                <div class="member-initials">AP</div>
+                <h2 class="member-name">Andres Pulles</h2>
+                <p class="member-title">Glaze Chair</p>
+                <a href="mailto:zipitupwhenyoufinish@gmail.com" class="member-email">zipitupwhenyoufinish@gmail.com</a>
+            </div>
+        </div>
+
+        <div class="back-link">
+            <a href="../../../index.html">← Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>
